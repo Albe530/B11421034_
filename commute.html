@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搭車通勤｜情境歌單</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">MOOD PLAYLIST</a>
+        <nav class="nav-links">
+            <a href="index.html">首頁</a>
+            <a href="work.html">趕作業</a>
+            <a href="commute.html" class="active">搭車通勤</a>
+            <a href="rain.html">雨天放空</a>
+            <a href="sleep.html">睡前放鬆</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="mood-card">
+            <h1>搭車通勤（穩步前行）</h1>
+            <p class="subtitle">適合火車、公車或捷運上想把思緒理順的時候</p>
+
+            <button id="btn-toggle" class="action-btn">展開選歌建議 & 提神指標</button>
+
+<div id="panel-note" class="note-panel">
+    <p><strong>先挑一條通勤路線（點一下會同步更新搜尋與能量條）：</strong></p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" class="action-btn route-btn" data-energy="68%" data-duration="800" data-label="68% · 敘事對唱（J-Pop）" data-song="米津玄師 × 菅田将暉〈灰色と青〉" data-query="米津玄師+菅田将暉+灰色と青">路線 A：灰色と青</button>
+        <button type="button" class="action-btn route-btn" data-energy="75%" data-duration="700" data-label="75% · 城市律動（City Pop）" data-song="City Pop Commute 精選" data-query="city+pop+commute+playlist">路線 B：City Pop</button>
+        <button type="button" class="action-btn route-btn" data-energy="85%" data-duration="600" data-label="85% · 提神衝刺（K-Pop）" data-song="K-Pop Upbeat 通勤清單" data-query="kpop+upbeat+commute+playlist">路線 C：K-Pop</button>
+    </div>
+
+    <p><strong>目前選中：</strong><span id="route-song">米津玄師 × 菅田将暉〈灰色と青〉</span></p>
+    <p>
+        <strong>快速開聽：</strong>
+        <a id="yt-link" href="https://www.youtube.com/results?search_query=%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB+%E8%8F%85%E7%94%B0%E5%B0%86%E6%9A%89+%E7%81%B0%E8%89%B2%E3%81%A8%E9%9D%92" target="_blank" rel="noopener" style="color:#7dd3fc;">YouTube 搜尋</a>
+        ／
+        <a id="sp-link" href="https://open.spotify.com/search/%E7%81%B0%E8%89%B2%E3%81%A8%E9%9D%92%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB" target="_blank" rel="noopener" style="color:#7dd3fc;">Spotify 搜尋</a>
+    </p>
+    <p><strong>現場小提醒：</strong>車廂底噪大時別硬拉音量，優先挑節奏清楚的路線。</p>
+
+    <p id="energy-text" class="energy-label">提神程度參考（68% · 敘事對唱（J-Pop），點條子可重播）：</p>
+    <div class="energy-bg" style="cursor:pointer;">
+        <div id="bar-energy" class="energy-bar">68%</div>
+    </div>
+</div>
+        </section>
+    </main>
+
+    <script>
+       $(document).ready(function () {
+            // 預設先記住通勤頁的基準值（路線 A：灰色と青）
+            var currentEnergy = '68%';
+            var currentDuration = 800;
+
+            function playEnergyBar(targetWidth, duration) {
+                $('#bar-energy')
+                    .text(targetWidth)
+                    .stop(true, true)
+                    .css({ width: '0%', opacity: 0.2 })
+                    .animate({
+                        width: targetWidth,
+                        opacity: 1
+                    }, duration);
+            }
+
+            // 展開／收合筆記；若直接點進度條且已展開，就重播目前路線的能量條
+            $('#btn-toggle, .energy-bg').click(function () {
+                var $panel = $('#panel-note');
+
+                if ($(this).hasClass('energy-bg') && $panel.is(':visible')) {
+                    playEnergyBar(currentEnergy, currentDuration);
+                    return;
+                }
+
+                $panel.stop(true, true).slideToggle('slow', function () {
+                    if ($panel.is(':visible')) {
+                        playEnergyBar(currentEnergy, currentDuration);
+                    } else {
+                        $('#bar-energy').css({ width: '0%', opacity: 0.2 });
+                    }
+                });
+            });
+
+            // 切換路線 A / B / C：同步更新歌名、搜尋連結與能量條
+            $('.route-btn').click(function () {
+                var energy = $(this).data('energy');
+                var duration = $(this).data('duration');
+                var label = $(this).data('label');
+                var song = $(this).data('song');
+                var query = $(this).data('query');
+
+                currentEnergy = energy;
+                currentDuration = duration;
+
+                $('#route-song').text(song);
+                $('#energy-text').text('提神程度參考（' + label + '，點條子可重播）：');
+                $('#yt-link').attr('href', 'https://www.youtube.com/results?search_query=' + query);
+                $('#sp-link').attr('href', 'https://open.spotify.com/search/' + encodeURIComponent(query.replace(/\+/g, ' ')));
+
+                // 若面板剛好是收合的，先順手展開再跑動畫
+                if (!$('#panel-note').is(':visible')) {
+                    $('#panel-note').stop(true, true).slideDown('slow', function () {
+                        playEnergyBar(currentEnergy, currentDuration);
+                    });
+                } else {
+                    playEnergyBar(currentEnergy, currentDuration);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

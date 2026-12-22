@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情境歌單｜今天想切換到哪種節奏？</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">MOOD PLAYLIST</a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">首頁</a>
+            <a href="work.html">趕作業</a>
+            <a href="commute.html">搭車通勤</a>
+            <a href="rain.html">雨天放空</a>
+            <a href="sleep.html">睡前放鬆</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">
+        今天，你想切換到哪一種節奏？
+        <span class="note-float" id="hero-note" role="button" tabindex="0" title="點我彈一下">♪</span>
+    </h1>
+        
+        <p>不用再滑十分鐘找歌，直接選你現在的狀態。</p>
+    </section>
+
+    <main class="container">
+        <div class="grid-4">
+            <a href="work.html" class="entry-card">
+                <h2>趕作業</h2>
+                <p>專注提神 · 能量 85%</p>
+            </a>
+            <a href="commute.html" class="entry-card">
+                <h2>搭車通勤</h2>
+                <p>穩步前行 · 能量 68%</p>
+            </a>
+            <a href="rain.html" class="entry-card">
+                <h2>雨天放空</h2>
+                <p>低調沉澱 · 能量 45%</p>
+            </a>
+            <a href="sleep.html" class="entry-card">
+                <h2>睡前放鬆</h2>
+                <p>準備關機 · 能量 25%</p>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html><!-- 上面是你的 navbar、.hero、四張卡片 -->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#hero-note').on('click', function () {
+                $(this)
+                    .stop(true, true)
+                    .animate({ top: '-14px' }, 140)
+                    .animate({ top: '0px' }, 220);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>睡前放鬆｜情境歌單</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Story+Script&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">MOOD PLAYLIST</a>
+        <nav class="nav-links">
+            <a href="index.html">首頁</a>
+            <a href="work.html">趕作業</a>
+            <a href="commute.html">搭車通勤</a>
+            <a href="rain.html">雨天放空</a>
+            <a href="sleep.html" class="active">睡前放鬆</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="mood-card">
+            <h1>睡前放鬆（準備關機）</h1>
+            <p class="subtitle">適合放下手機、讓呼吸慢下來的夜間時段</p>
+
+            <button id="btn-toggle" class="action-btn">展開選歌建議 & 提神指標</button>
+
+            <div id="panel-note" class="note-panel">
+                <p><strong>先挑一條睡前路線（點一下會同步更新搜尋與能量條）：</strong></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+                    <button type="button" class="action-btn route-btn" data-energy="25%" data-duration="1200" data-label="25% · 輕柔環境音／無鼓聲" data-song="Sleep Ambient Music（緩慢鋪陳的環境音）" data-query="sleep+ambient+music">路線 A：環境音</button>
+                    <button type="button" class="action-btn route-btn" data-energy="20%" data-duration="1300" data-label="20% · 極低能量／舒緩弦樂" data-song="Soft Strings for Sleep（慢板弦樂）" data-query="soft+strings+sleep+music">路線 B：慢板弦樂</button>
+                    <button type="button" class="action-btn route-btn" data-energy="15%" data-duration="1400" data-label="15% · 準備關機／純雨聲白噪音" data-song="Soft Rain White Noise（單純自然聲）" data-query="soft+rain+white+noise+sleep">路線 C：雨聲白噪音</button>
+                </div>
+
+                <p><strong>目前選中：</strong><span id="route-song">Sleep Ambient Music（緩慢鋪陳的環境音）</span></p>
+                <p>
+                    <strong>快速開聽：</strong>
+                    <a id="yt-link" href="https://www.youtube.com/results?search_query=sleep+ambient+music" target="_blank" rel="noopener" style="color:#7dd3fc;">YouTube 搜尋</a>
+                    ／
+                    <a id="sp-link" href="https://open.spotify.com/search/sleep%20ambient%20music" target="_blank" rel="noopener" style="color:#7dd3fc;">Spotify 搜尋</a>
+                </p>
+                <p><strong>現場小提醒：</strong>建議搭配睡前 30 分鐘不滑手機的習慣，把螢幕朝下蓋著聽就好。</p>
+
+                <p id="energy-text" class="energy-label">提神程度參考（25% · 輕柔環境音／無鼓聲，點條子可重播）：</p>
+                <div class="energy-bg" style="cursor:pointer;">
+                    <div id="bar-energy" class="energy-bar">25%</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        $(document).ready(function () {
+            var currentEnergy = '25%';
+            var currentDuration = 1200;
+
+            function playEnergyBar(targetWidth, duration) {
+                $('#bar-energy')
+                    .text(targetWidth)
+                    .stop(true, true)
+                    .css({ width: '0%', opacity: 0.2 })
+                    .animate({
+                        width: targetWidth,
+                        opacity: 1
+                    }, duration);
+            }
+
+            $('#btn-toggle, .energy-bg').click(function () {
+                var $panel = $('#panel-note');
+
+                if ($(this).hasClass('energy-bg') && $panel.is(':visible')) {
+                    playEnergyBar(currentEnergy, currentDuration);
+                    return;
+                }
+
+                $panel.stop(true, true).slideToggle('slow', function () {
+                    if ($panel.is(':visible')) {
+                        playEnergyBar(currentEnergy, currentDuration);
+                    } else {
+                        $('#bar-energy').css({ width: '0%', opacity: 0.2 });
+                    }
+                });
+            });
+
+            $('.route-btn').click(function () {
+                var energy = $(this).data('energy');
+                var duration = $(this).data('duration');
+                var label = $(this).data('label');
+                var song = $(this).data('song');
+                var query = $(this).data('query');
+
+                currentEnergy = energy;
+                currentDuration = duration;
+
+                $('#route-song').text(song);
+                $('#energy-text').text('提神程度參考（' + label + '，點條子可重播）：');
+                $('#yt-link').attr('href', 'https://www.youtube.com/results?search_query=' + query);
+                $('#sp-link').attr('href', 'https://open.spotify.com/search/' + encodeURIComponent(query.replace(/\+/g, ' ')));
+
+                if (!$('#panel-note').is(':visible')) {
+                    $('#panel-note').stop(true, true).slideDown('slow', function () {
+                        playEnergyBar(currentEnergy, currentDuration);
+                    });
+                } else {
+                    playEnergyBar(currentEnergy, currentDuration);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
